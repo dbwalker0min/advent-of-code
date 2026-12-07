@@ -17,5 +17,6 @@
         "announcement": "off"
     },
     "editor.accessibilitySupport": "off",
-    "accessibility.signalOptions.volume": 0
+    "accessibility.signalOptions.volume": 0,
+    "chat.disableAIFeatures": true
 }

@@ -4,7 +4,7 @@ __pycache__/
 *$py.class
 
 # AOC input files
-**/input.txt
+problem_inputs/
 
 # C extensions
 *.so
