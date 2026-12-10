@@ -1,9 +1,8 @@
-from io import TextIOBase
-from itertools import combinations, cycle
-from typing import assert_never
 from dataclasses import dataclass, field
 from enum import Enum, auto
-
+from io import TextIOBase
+from itertools import combinations
+from typing import assert_never
 
 TUPLE2 = tuple[int, int]
 
@@ -103,8 +102,9 @@ class Rectangle:
             seg_end = Tuple2(*seg_end)
 
         # Map the segment to the rectangle
-        seg_st_mapped, seg_end_mapped = self._map_to_rect(seg_st), self._map_to_rect(
-            seg_end
+        seg_st_mapped, seg_end_mapped = (
+            self._map_to_rect(seg_st),
+            self._map_to_rect(seg_end),
         )
 
         dir = seg_st_mapped.direction(seg_end_mapped)

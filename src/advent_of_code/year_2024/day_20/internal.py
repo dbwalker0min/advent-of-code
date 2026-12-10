@@ -1,12 +1,12 @@
-from typing import TextIO
 import array
-from itertools import repeat
-from enum import Enum, auto, StrEnum
-from typing import Self
+from enum import Enum, StrEnum, auto
+from typing import TextIO
+
 
 class L2(StrEnum):
     FREE = "."
     WALL = "#"
+
 
 class Legend(Enum):
     FREE = 0
@@ -28,12 +28,11 @@ def from_str(value: str) -> Legend:
         "1": Legend.CHEAT1,
         "2": Legend.CHEAT2,
     }
-    print(f'v: {value}')
+    print(f"v: {value}")
     return mapping[value]
 
 
 class Track:
-
     def __init__(self, map_file: TextIO):
 
         self.rows, self.cols, self.data = self.read_map(map_file)
@@ -42,19 +41,19 @@ class Track:
         data = self.read_map(map_file)
 
     def set_element(self, row: int, col: int, value: str):
-        self.data[row*self.cols + col] = from_str(value)
+        self.data[row * self.cols + col] = from_str(value)
 
     def read_map(self, map_file: TextIO):
 
         self.data = array.array("B")
         for l in map_file:
             l = l.rstrip()
-            print(f':{l}:')
+            print(f":{l}:")
             if l:
                 for c in l:
                     print(c, Legend(from_str(c)))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     print(Legend.FREE)
     print(Legend(1))

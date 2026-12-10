@@ -1,8 +1,13 @@
-import pytest
-from icecream import ic
 import io
 
-from advent_of_code.year_2024.day_08.compute_unique_locations import Node, process_map, compute_unique_locations
+import pytest
+
+from advent_of_code.year_2024.day_08.compute_unique_locations import (
+    Node,
+    compute_unique_locations,
+    process_map,
+)
+
 
 class TestDay08:
     @staticmethod
@@ -21,7 +26,6 @@ class TestDay08:
         diff = a - b
         assert sum_.row == 11 and sum_.column == 10
         assert diff.row == 5 and diff.column == -4
-
 
     @staticmethod
     def test_node_antinodes1() -> None:
@@ -111,7 +115,7 @@ class TestDay08:
 
     @staticmethod
     def test_process_map_normal() -> None:
-        input_str = '''......#....#
+        input_str = """......#....#
 ...#....0...
 ....#0....#.
 ..#....0....
@@ -122,16 +126,25 @@ class TestDay08:
 ........A...
 .........A..
 ..........#.
-..........#.'''
+..........#."""
         in_file = io.StringIO(input_str)
         dims, nodes = process_map(in_file)
-        assert nodes['0'] == {Node(row=1, column=8), Node(row=2, column=5), Node(row=3, column=7), Node(row=4, column=4)}
-        assert nodes['A'] == {Node(row=8, column=8), Node(row=5, column=6), Node(row=9, column=9)}
+        assert nodes["0"] == {
+            Node(row=1, column=8),
+            Node(row=2, column=5),
+            Node(row=3, column=7),
+            Node(row=4, column=4),
+        }
+        assert nodes["A"] == {
+            Node(row=8, column=8),
+            Node(row=5, column=6),
+            Node(row=9, column=9),
+        }
         assert dims[0] == 12 and dims[1] == 12
 
     @staticmethod
     def test_process_map_unequal_columns() -> None:
-        input_file = io.StringIO('''......#....#
+        input_file = io.StringIO("""......#....#
 ...#....0...
 ....#0....#.
 ..#....0....
@@ -142,13 +155,13 @@ class TestDay08:
 ........A..
 .........A..
 ..........#.
-..........#.''')
+..........#.""")
         with pytest.raises(ValueError, match="Unequal column lengths") as exc:
             process_map(input_file)
 
     @staticmethod
     def test_process_map_bad_freq() -> None:
-        input_file = io.StringIO('''
+        input_file = io.StringIO("""
 ......#....#
 ...#....0...
 ....#0....#.
@@ -160,12 +173,12 @@ class TestDay08:
 ........&...
 .........A..
 ..........#.
-..........#.''')
+..........#.""")
         with pytest.raises(ValueError, match="Invalid map character"):
             process_map(input_file)
 
     def test_case_sensitivity(self):
-        input_file = io.StringIO('''..........
+        input_file = io.StringIO("""..........
 ...#......
 #.........
 ....a.....
@@ -174,12 +187,12 @@ class TestDay08:
 ..#.......
 ......A...
 ..........
-..........''')
+..........""")
         assert compute_unique_locations(input_file) == 4
 
     @staticmethod
     def test_compute_unique_locations_given_test_case() -> None:
-        input_file = io.StringIO('''
+        input_file = io.StringIO("""
 ............
 ........0...
 .....0......
@@ -191,7 +204,7 @@ class TestDay08:
 ........A...
 .........A..
 ............
-............''')
+............""")
         locs = compute_unique_locations(input_file)
         assert locs == 14
 

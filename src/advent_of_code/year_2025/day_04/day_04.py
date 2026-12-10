@@ -1,6 +1,7 @@
-from io import TextIOBase
-from enum import StrEnum
 import math
+from enum import StrEnum
+from io import TextIOBase
+
 
 class CellUse(StrEnum):
     EMPTY = "."
@@ -55,7 +56,14 @@ class Grid:
         if self[r, c] == CellUse.EMPTY:
             return math.inf
 
-        return sum([self[r + i, c + j] in [CellUse.ROLL, CellUse.MOVED] for i in [-1, 0, 1] for j in [-1, 0, 1] if i or j])
+        return sum(
+            [
+                self[r + i, c + j] in [CellUse.ROLL, CellUse.MOVED]
+                for i in [-1, 0, 1]
+                for j in [-1, 0, 1]
+                if i or j
+            ]
+        )
 
     def compute_available(self, nbound: int = 4) -> int:
         """Compute the number of rolls available to be moved. The boundary is exclusive; the value of "4" means 0-3 rolls."""
@@ -76,11 +84,11 @@ class Grid:
                     # update the grid to indicate that it is pending a move
                     self[r, c] = CellUse.MOVED
                     total_rolls += 1
-        
-        
+
         return total_rolls
 
-def compute_rolls(fid: TextIOBase, multistage = False) -> int:
+
+def compute_rolls(fid: TextIOBase, multistage=False) -> int:
     """Compute the number of rolls that can be moved. If `multistage` is true, then the process is repeated until no rolls can be moved."""
     grid = list(map(str.strip, fid.readlines()))
 
@@ -94,7 +102,7 @@ def compute_rolls(fid: TextIOBase, multistage = False) -> int:
             break
         if not multistage:
             break
-        
+
     my_grid.dump_grid()
 
     return total_moved

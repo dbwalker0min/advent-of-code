@@ -20,7 +20,7 @@ def compute_joltage_n(bank: str, n: int) -> int:
     # subset is the number of characters that are excluded from search for this iteration
     result = ""
     for subset in range(n - 1, -1, -1):
-        digit = max(bank_list[:-subset if subset else None])
+        digit = max(bank_list[: -subset if subset else None])
         index = bank_list.index(digit)
         bank_list = bank_list[index + 1 :]
         result += digit

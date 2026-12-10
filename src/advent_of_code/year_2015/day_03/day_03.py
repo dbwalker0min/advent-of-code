@@ -1,19 +1,26 @@
-from enum import StrEnum
-from itertools import cycle
 from dataclasses import dataclass
+from itertools import cycle
+
 
 @dataclass(frozen=True)
-class Tuple2D():
+class Tuple2D:
     x: int
     y: int
-    
-    def __add__(self, b) -> 'Tuple2D':
+
+    def __add__(self, b) -> "Tuple2D":
         return Tuple2D(self.x + b.x, self.y + b.y)
-        
+
     def as_tuple(self) -> tuple[int, int]:
         return self.x, self.y
-        
-moves = {'^': Tuple2D(0, 1), 'v': Tuple2D(0, -1), '>': Tuple2D(1, 0), '<': Tuple2D(-1, 0)}    
+
+
+moves = {
+    "^": Tuple2D(0, 1),
+    "v": Tuple2D(0, -1),
+    ">": Tuple2D(1, 0),
+    "<": Tuple2D(-1, 0),
+}
+
 
 class Grid:
     def __init__(self):
@@ -33,9 +40,10 @@ class Grid:
                 self._houses[pos] += 1
             except KeyError:
                 self._houses[pos] = 1
-    
+
     def get_number_houses(self) -> int:
         return len(self._houses)
+
 
 def santa_moves(input: str, include_robo: bool = False) -> int:
     """Given the directions where Santa goes, how many houses?"""

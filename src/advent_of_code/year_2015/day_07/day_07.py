@@ -1,9 +1,9 @@
-from multiprocessing.sharedctypes import Value
-from io import TextIOBase
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable, cast
-from re import fullmatch
 from functools import cache
+from io import TextIOBase
+from re import fullmatch
+from typing import cast
 
 
 def op_not(x: int, y: int):
@@ -44,11 +44,13 @@ class LogicNode:
     arg1: int | str
     arg2: int | str
 
+
 def int_or_str(inp: str) -> int | str:
     try:
         return int(inp)
     except ValueError:
         return inp
+
 
 class LogicKit2:
     def __init__(self, f: TextIOBase):
@@ -65,7 +67,9 @@ class LogicKit2:
             elif m := fullmatch(r"(\w+)\s+(\w+)\s+(\w+) -> (\w+)", s):
                 # This is a two input function
                 a1, op, a2, out = cast(tuple[str, str, str, str], m.groups())
-                self._code[out] = LogicNode(_operators[op.lower()], int_or_str(a1), int_or_str(a2))
+                self._code[out] = LogicNode(
+                    _operators[op.lower()], int_or_str(a1), int_or_str(a2)
+                )
             else:
                 raise ValueError(f'Invalid instruction "{s}"')
 

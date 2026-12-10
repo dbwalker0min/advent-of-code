@@ -1,9 +1,8 @@
 from io import StringIO
 
-import pytest
 from advent_of_code.year_2024.day_05 import PageRules
 
-test_data = '''
+test_data = """
 47|53
 97|13
 97|61
@@ -32,11 +31,10 @@ test_data = '''
 75,97,47,61,53
 61,13,29
 97,13,75,29,47
-'''
+"""
 
 
 class Test_05:
-
     def test_basic(self):
         obj = PageRules()
         obj.read_file(StringIO(test_data))
@@ -58,4 +56,3 @@ class Test_05:
         results = [True, True, True, False, False, False]
         for r, s in zip(results, obj.sequences):
             assert obj.check_sequence(s) == r
-

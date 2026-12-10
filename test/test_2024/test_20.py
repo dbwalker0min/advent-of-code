@@ -2,8 +2,7 @@ from io import StringIO
 
 from advent_of_code.year_2024.day_20.internal import Track
 
-
-test_case = '''
+test_case = """
 ###############
 #...#...#.....#
 #.#.#.#.#.###.#
@@ -19,7 +18,7 @@ test_case = '''
 #.#.#.#.#.#.###
 #...#...#...###
 ###############
-'''
+"""
 
 
 class Test20:

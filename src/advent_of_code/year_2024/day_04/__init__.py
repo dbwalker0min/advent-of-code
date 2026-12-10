@@ -44,5 +44,4 @@ Take a look at the little Elf's word search. How many times does XMAS appear?
 
 """
 
-from .word_search import WordSearch, Point
-
+from .word_search import Point, WordSearch

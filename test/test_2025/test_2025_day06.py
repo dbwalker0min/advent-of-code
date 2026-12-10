@@ -1,4 +1,5 @@
 from io import StringIO
+
 from advent_of_code.year_2025.day_06.day_06 import solve_problems
 
 input_txt = """
@@ -8,9 +9,8 @@ input_txt = """
 *   +   *   +  
 """
 
+
 def test_solve1():
     result = solve_problems(StringIO(input_txt))
     assert result.naive_solution == 4277556
     assert result.correct_solution == 3263827
-
-

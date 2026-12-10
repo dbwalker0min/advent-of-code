@@ -1,9 +1,7 @@
-import pytest
-from advent_of_code.year_2024.day_17 import execute_code, Registers
+from advent_of_code.year_2024.day_17 import Registers, execute_code
 
 
 class Test17:
-
     def test_day17_execute_program_example1(self):
         registers = Registers(C=9)
         program = [2, 6]
@@ -18,9 +16,6 @@ class Test17:
         output = execute_code(registers, program)
         assert output == [0, 1, 2]
 
-
     def test_day17_execute_program_example3(self):
         registers = Registers(A=2024)
         program = 0, 1, 5, 4, 3, 0
-
-

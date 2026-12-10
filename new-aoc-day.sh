@@ -8,7 +8,7 @@ Day="${2:-}"
 
 # Base directories
 rootDir="$(pwd)"
-codeRoot="$rootDir/advent_of_code"
+codeRoot="$rootDir/src/advent_of_code"
 testRoot="$rootDir/test"
 inputRoot="$rootDir/problem_inputs"
 
@@ -97,7 +97,7 @@ mkdir -p "$dayDir" "$inputDir" "$testYearDir"
 
 initPath="$dayDir/__init__.py"
 mainPath="$dayDir/main.py"
-inputPath="$inputDir/day${Day}_input.txt"
+inputPath="$inputDir/day${dayDir}_input.txt"
 dayModulePath="$dayDir/day_$dayStr.py"
 
 # __init__.py

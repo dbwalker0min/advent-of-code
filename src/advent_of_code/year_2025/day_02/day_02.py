@@ -1,5 +1,5 @@
-from io import TextIOBase
 import functools
+from io import TextIOBase
 
 
 def validate_code(code: int) -> bool:

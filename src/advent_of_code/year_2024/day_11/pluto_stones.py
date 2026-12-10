@@ -1,6 +1,7 @@
 import re
-from dataclasses import dataclass
 from array import ArrayType, array
+from dataclasses import dataclass
+
 
 @dataclass
 class Stones:
@@ -27,7 +28,6 @@ def reduce_array(stones: Stones) -> None:
             try:
                 duplicate_index = stones.base.index(base_element, duplicate_index)
                 if stones.exp[duplicate_index] == exp_element:
-
                     # the elements are identical
                     stones.count[index] += stones.count[duplicate_index]
                     stones.base.pop(duplicate_index)
@@ -39,9 +39,12 @@ def reduce_array(stones: Stones) -> None:
 
         index += 1
 
+
 def blink_init(input_: str) -> Stones:
-    lst = [int(e) for e in re.findall("\d+", input_)]
-    stones = Stones(array("I", lst), array("B", [0]*len(lst)), array("Q", [1]*len(lst)))
+    lst = [int(e) for e in re.findall(r"\d+", input_)]
+    stones = Stones(
+        array("I", lst), array("B", [0] * len(lst)), array("Q", [1] * len(lst))
+    )
     reduce_array(stones)
     return stones
 
@@ -55,12 +58,11 @@ def blink(stones: Stones) -> None:
         else:
             l_str = str(s * 2024 ** stones.exp[i])
             if len(l_str) % 2 == 0:
-                stones.base[i] = int(l_str[:len(l_str) // 2])
+                stones.base[i] = int(l_str[: len(l_str) // 2])
                 stones.exp[i] = 0
-                stones.base.append(int(l_str[len(l_str) // 2:]))
+                stones.base.append(int(l_str[len(l_str) // 2 :]))
                 stones.exp.append(0)
                 stones.count.append(stones.count[i])
             else:
                 stones.exp[i] += 1
     reduce_array(stones)
-

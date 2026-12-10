@@ -6,9 +6,9 @@ def move_levels(input: str) -> int:
     level = 0
     to_basement = None
     for i, c in enumerate(input):
-        if c == '(':
+        if c == "(":
             level += 1
-        elif c == ')':
+        elif c == ")":
             level -= 1
         else:
             assert_never

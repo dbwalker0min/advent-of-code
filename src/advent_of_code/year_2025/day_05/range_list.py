@@ -1,5 +1,5 @@
-
 TUPLE2 = tuple[int, int]
+
 
 def range_overlap(a: TUPLE2, b: TUPLE2) -> TUPLE2:
     u, v = a
@@ -10,7 +10,7 @@ def range_overlap(a: TUPLE2, b: TUPLE2) -> TUPLE2:
     #   - the endpoints of b are in a
     if y >= u >= x or y >= v >= x or v >= x >= u or v >= y >= u:
         return (min(u, x), max(v, y))
-    
+
     return None
 
 
@@ -20,7 +20,7 @@ class RangeList:
 
     def get_range_list(self) -> list[TUPLE2]:
         return self._list
-    
+
     def add(self, new_range: TUPLE2) -> None:
         """Add the given range to the list. Overlapping segments are removed."""
         merged_element = new_range
@@ -37,10 +37,9 @@ class RangeList:
             else:
                 # if the ranges were disjoint, just add the old range
                 new_elements.append(el)
-            
+
         # merged_element is the concatenation of all intersecting ranges
         new_elements.append(merged_element)
 
         # update the list to the new one
         self._list = new_elements
-        

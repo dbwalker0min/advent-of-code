@@ -1,11 +1,8 @@
-from io import TextIOBase
 from dataclasses import dataclass
-from functools import reduce
-from itertools import product, count
-from typing import assert_never
+from io import TextIOBase
+
 import numpy as np
-from numpy.typing import NDArray
-from scipy.optimize import milp, Bounds, LinearConstraint
+from scipy.optimize import Bounds, LinearConstraint, milp
 
 
 @dataclass
@@ -66,7 +63,6 @@ def solve_problems(problems: list[Problem]) -> int:
     return retval
 
 
-
 def find_joltage_buttons(problems: list[Problem]) -> int:
     retval = 0
     for p in problems:
@@ -75,7 +71,7 @@ def find_joltage_buttons(problems: list[Problem]) -> int:
         # Each row represents if the battery.
         M = np.array(
             list([int(b & (1 << n) != 0) for n in range(p.length)] for b in p.buttons),
-            dtype=np.int32
+            dtype=np.int32,
         ).T
         b = np.array(p.joltage)
         # This is the number of decision variables.
@@ -84,18 +80,14 @@ def find_joltage_buttons(problems: list[Problem]) -> int:
         n_bats: int = p.length
         # these are the bounds on the decision variables
         bounds = Bounds(
-            lb=np.zeros(n_dvars), 
-            ub=np.array(list(max(p.joltage) for _ in range(n_dvars)))
+            lb=np.zeros(n_dvars),
+            ub=np.array(list(max(p.joltage) for _ in range(n_dvars))),
         )
         constraints = LinearConstraint(
-            M, 
-            lb=np.array(p.joltage), 
-            ub=np.array(p.joltage)
+            M, lb=np.array(p.joltage), ub=np.array(p.joltage)
         )
         result = milp(
-            np.ones(n_dvars),
-            integrality=1,
-            bounds=bounds, constraints=constraints
+            np.ones(n_dvars), integrality=1, bounds=bounds, constraints=constraints
         )
         retval += result.fun
     return retval

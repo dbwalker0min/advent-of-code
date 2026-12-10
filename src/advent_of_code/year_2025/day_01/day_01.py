@@ -1,7 +1,9 @@
-from typing  import assert_never
+from typing import assert_never
+
 
 class Safe:
-    """ This is an object that represents the safe """
+    """This is an object that represents the safe"""
+
     def __init__(self, initial_position: int = 50):
         self._position = initial_position
 
@@ -9,15 +11,14 @@ class Safe:
         self._combination = 0
 
         self._click_combination = 0
-    
+
     def move(self, move_spec: str) -> None:
         # parse move into direction and amount
         dir, amount = move_spec[0], int(move_spec[1:])
 
-        
-        if dir.upper() == 'L':
-            amount = - amount
-        elif dir.upper() == 'R':
+        if dir.upper() == "L":
+            amount = -amount
+        elif dir.upper() == "R":
             pass
         else:
             assert_never
@@ -42,7 +43,7 @@ class Safe:
     @property
     def current_position(self) -> int:
         return self._position
-    
+
     @property
     def combination(self) -> int:
         return self._combination
@@ -50,4 +51,3 @@ class Safe:
     @property
     def click_combination(self) -> int:
         return self._click_combination
-    

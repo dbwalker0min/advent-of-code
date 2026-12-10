@@ -1,7 +1,7 @@
-from dataclasses import dataclass
-from typing import Self, IO
 import re
+from dataclasses import dataclass
 from itertools import combinations
+from typing import IO, Self
 
 
 # This dataclass must be frozen so it's hashable
@@ -59,8 +59,12 @@ class Node:
         not_finished = [True, True]
         multiplier: int = 1
         while any(not_finished):
-            for i, an in enumerate([self + multiplier * delta if not_finished[0] else None,
-                                    other - multiplier * delta if not_finished[1] else None]):
+            for i, an in enumerate(
+                [
+                    self + multiplier * delta if not_finished[0] else None,
+                    other - multiplier * delta if not_finished[1] else None,
+                ]
+            ):
                 if an:
                     not_finished[i] = an.in_range(nrows, ncols)
                     if not_finished[i]:
@@ -98,9 +102,9 @@ def process_map(input_: IO[str]) -> tuple[tuple[int, int], dict[str, set[Node]]]
             raise ValueError("Unequal column lengths")
         # Go through the characters
         for col, c in enumerate(l):
-            if c not in '. #':
+            if c not in ". #":
                 # get the antenna frequency
-                if re.match(r'[a-zA-Z0-9]', c):
+                if re.match(r"[a-zA-Z0-9]", c):
                     if c not in node_dict:
                         # the key doesn't exist
                         node_dict[c] = set()
@@ -113,9 +117,9 @@ def process_map(input_: IO[str]) -> tuple[tuple[int, int], dict[str, set[Node]]]
 
 
 def print_map_from_nodes(nodes: set[Node], nrows, ncols) -> None:
-    print('Map')
+    print("Map")
     for r in range(nrows):
-        print('\t'.join(['#' if Node(r, c) in nodes else "." for c in range(ncols)]))
+        print("\t".join(["#" if Node(r, c) in nodes else "." for c in range(ncols)]))
 
 
 def compute_unique_locations(input_file: IO[str], harmonic: bool = False) -> int:
@@ -130,8 +134,18 @@ def compute_unique_locations(input_file: IO[str], harmonic: bool = False) -> int
 
     # Use a set. That way, I know they're unique.
     if harmonic:
-        antinodes = {n for v in nodes.values() for a, b in combinations(v, 2) for n in a.harmonic_antinodes(b, nrows, ncols)}
+        antinodes = {
+            n
+            for v in nodes.values()
+            for a, b in combinations(v, 2)
+            for n in a.harmonic_antinodes(b, nrows, ncols)
+        }
     else:
-        antinodes = {n for v in nodes.values() for a, b in combinations(v, 2) for n in a.antinodes(b, nrows, ncols)}
+        antinodes = {
+            n
+            for v in nodes.values()
+            for a, b in combinations(v, 2)
+            for n in a.antinodes(b, nrows, ncols)
+        }
 
     return len(antinodes)

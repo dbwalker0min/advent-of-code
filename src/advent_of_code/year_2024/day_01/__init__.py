@@ -83,8 +83,8 @@ So, for these example lists, the similarity score at the end of this process is 
 
 Once again consider your left and right lists. What is their similarity score?"""
 
-from typing import IO
 import re
+from typing import IO
 
 
 def compute_list_distance(input_file: IO[str]) -> int:
@@ -97,7 +97,13 @@ def compute_list_distance(input_file: IO[str]) -> int:
 
     left_list, right_list = read_lists(input_file)
 
-    return sum([abs(left - right) for left, right in zip(sorted(left_list), sorted(right_list))])
+    return sum(
+        [
+            abs(left - right)
+            for left, right in zip(sorted(left_list), sorted(right_list))
+        ]
+    )
+
 
 def compute_similarity_score(input_file: IO[str]) -> int:
     left_list, right_list = read_lists(input_file)
@@ -114,10 +120,10 @@ def read_lists(input_file):
         # line won't have a newline at EOF
         if not line:
             break
-        if line == '\n':
+        if line == "\n":
             continue
         line = line.rstrip()
-        parse_result = re.match(r'^\s*(-?\d+)\s+(-?\d+)\s*$', line)
+        parse_result = re.match(r"^\s*(-?\d+)\s+(-?\d+)\s*$", line)
         if parse_result:
             item_left, item_right = parse_result.groups()
             left_list.append(int(item_left))

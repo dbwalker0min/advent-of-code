@@ -1,8 +1,10 @@
-from advent_of_code.year_2015.day_05 import count_are_nice
 from pathlib import Path
 
+from advent_of_code.year_2015.day_05 import count_are_nice
+
+
 def main():
-    inp = Path(__file__).parent / 'input.txt'
+    inp = Path(__file__).parent / "input.txt"
     with open(inp) as f:
         n_nice = count_are_nice(f)
         f.seek(0)

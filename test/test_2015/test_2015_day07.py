@@ -1,4 +1,5 @@
 from io import StringIO
+
 from advent_of_code.year_2015.day_07.day_07 import *
 
 # This is the test case
@@ -39,4 +40,3 @@ def test_solve():
     kit = LogicKit2(f)
     for var, val in test_result.items():
         assert kit.evaluate(var) == val
-

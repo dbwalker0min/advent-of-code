@@ -1,7 +1,7 @@
 from io import StringIO
-from advent_of_code.year_2025.day_09.day_09 import *
-import pytest as pt
 from pathlib import Path
+
+from advent_of_code.year_2025.day_09.day_09 import *
 
 test_case = """
 7,1
@@ -12,9 +12,7 @@ test_case = """
 2,5
 2,3
 7,3
-""".lstrip(
-    "\n"
-)
+""".lstrip("\n")
 
 
 def test_compute_area():
@@ -98,7 +96,6 @@ def test_rectangle_area():
     assert Rectangle((2, 3), (9, 5)).area == 24
 
 
-
 def test_map_seg_to_rect():
     r = Rectangle((7, 3), (9, 7))
     assert r._map_to_rect(Tuple2(11, 1)) == Tuple2(9, 3)
@@ -108,11 +105,13 @@ def test_map_seg_to_rect():
     assert r._map_to_rect(Tuple2(2, 3)) == Tuple2(7, 3)
     assert r._map_to_rect(Tuple2(11, 1)) == Tuple2(9, 3)
 
+
 def test_segment_inside():
     r = Rectangle((7, 3), (9, 7))
 
     assert r.segment_inside((11, 1), (11, 7)) == False
     assert r.segment_inside((2, 5), (9, 5)) == True
+
 
 def test_largest_red_and_green():
     f = StringIO(test_case)

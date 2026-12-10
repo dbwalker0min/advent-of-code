@@ -1,7 +1,6 @@
 from io import StringIO
-from advent_of_code.year_2025.day_11.day_11 import *
-from pprint import pprint
 
+from advent_of_code.year_2025.day_11.day_11 import *
 
 test_case = """aaa: you hhh
 you: bbb ccc
@@ -55,16 +54,17 @@ def test_find_paths():
     f = StringIO(test_case)
     tree = parse_data(f)
 
-    results = find_paths(tree, 'you')
+    results = find_paths(tree, "you")
     assert results == 5
+
 
 def test_find_paths_file():
     f = StringIO(test_case)
 
     assert find_paths_f(f) == 5
 
+
 def test_find_paths_file_part2():
     f = StringIO(test_case_part2)
 
     assert find_paths_f(f, True) == 2
-

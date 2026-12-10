@@ -1,7 +1,9 @@
 from copy import copy
-from typing import IO
 from dataclasses import dataclass
+from typing import IO
+
 import tqdm
+
 
 def read_disk_map(fid: IO[str]) -> list[int]:
     """Read a compressed disk map and converted to a sector map"""
@@ -22,24 +24,26 @@ def read_disk_map(fid: IO[str]) -> list[int]:
         if line:
             free, line = line[0], line[1:]
             check_compressed_char(free)
-            sector_map.extend([-1]*int(free))
+            sector_map.extend([-1] * int(free))
 
     return sector_map
 
 
 def print_map_for_debug(sector_map):
-    print('map')
-    print(''.join(str(s) if s >= 0 else '.' for s in sector_map))
+    print("map")
+    print("".join(str(s) if s >= 0 else "." for s in sector_map))
 
 
 def compute_checksum(sector_map: list[int]):
     """Compute the checksum of the sector map"""
-    return sum([id*pos for pos, id in enumerate(sector_map) if id >= 0])
+    return sum([id * pos for pos, id in enumerate(sector_map) if id >= 0])
+
 
 def check_compressed_char(cnt):
     """Make certain the compressed character is in the proper range"""
-    if not ('0' <= cnt <= '9'):
+    if not ("0" <= cnt <= "9"):
         raise ValueError(f'Invalid character "{cnt}"')
+
 
 def defragment(fid: IO[str]) -> int:
     """Defragment the disk given the compressed disk map"""
@@ -50,7 +54,11 @@ def defragment(fid: IO[str]) -> int:
     while 1:
         try:
             first = next(i for i, x in enumerate(disk_map) if x < 0)
-            end = len(disk_map) - next(i for i, x in enumerate(disk_map_reversed) if x >= 0) - 1
+            end = (
+                len(disk_map)
+                - next(i for i, x in enumerate(disk_map_reversed) if x >= 0)
+                - 1
+            )
             if first > end:
                 break
             disk_map[first] = disk_map[end]
@@ -61,14 +69,17 @@ def defragment(fid: IO[str]) -> int:
             break
     return compute_checksum(disk_map)
 
+
 def find_first_gap(map: list[int], min_size: int):
 
     pass
 
+
 @dataclass(frozen=True)
-class DiskSegment():
-    length : int = None
+class DiskSegment:
+    length: int = None
     id: int = None
+
 
 def move_seg(segs: list[DiskSegment], seg: DiskSegment) -> None:
     for seg_num, s in enumerate(segs):
@@ -89,7 +100,9 @@ def move_seg(segs: list[DiskSegment], seg: DiskSegment) -> None:
                 try:
                     if segs[seg_index + diff].id == -1:
                         # The preceding or next segment is free. Extend it.
-                        segs[seg_index + diff] = DiskSegment(id=-1, length=segs[seg_index + diff].length + seg.length)
+                        segs[seg_index + diff] = DiskSegment(
+                            id=-1, length=segs[seg_index + diff].length + seg.length
+                        )
                         segs.remove(seg)
                         updated = True
                         break
@@ -110,11 +123,12 @@ def move_seg(segs: list[DiskSegment], seg: DiskSegment) -> None:
 
             return
 
+
 def defragment2(fid: IO[str]) -> int:
     disk_map = read_disk_map(fid)
 
     # convert disk map to disk segments
-    segments: list[DiskSegment]= []
+    segments: list[DiskSegment] = []
     length = None
     segment_id = None
     for seg_id in disk_map:
@@ -140,9 +154,6 @@ def defragment2(fid: IO[str]) -> int:
     # expand the segments back to the map
     map = []
     for s in segments:
-        map.extend([s.id]*s.length)
+        map.extend([s.id] * s.length)
 
     return compute_checksum(map)
-
-
-

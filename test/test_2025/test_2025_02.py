@@ -1,13 +1,13 @@
 from io import StringIO
-from advent_of_code.year_2025.day_02.day_02 import (
-    validate_code,
-    validate_range,
-    parse_ranges,
-    validate_ranges,
-    validate_code2,
-    find_all_factors,
-)
 
+from advent_of_code.year_2025.day_02.day_02 import (
+    find_all_factors,
+    parse_ranges,
+    validate_code,
+    validate_code2,
+    validate_range,
+    validate_ranges,
+)
 
 test_file_contents = "11-22,95-115,998-1012,1188511880-1188511890,222220-222224,1698522-1698528,446443-446449,38593856-38593862,565653-565659,824824821-824824827,2121212118-2121212124"
 

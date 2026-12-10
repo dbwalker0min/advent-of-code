@@ -28,4 +28,4 @@ multiplications?
 
 """
 
-from .recover_good_multiplies import sum_multiplies, sum_cond_multiplies
+from .recover_good_multiplies import sum_cond_multiplies, sum_multiplies

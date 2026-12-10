@@ -1,6 +1,5 @@
-from dataclasses import dataclass
 from typing import IO
-from icecream import ic
+
 
 class TopoMap:
     def __init__(self, input_file: IO[str]) -> None:
@@ -33,9 +32,8 @@ class TopoMap:
             self.path_ends |= {(r, c)}
         else:
             for dr, dc in [(1, 0), (0, 1), (-1, 0), (0, -1)]:
-                if self.data(r+dr, c+dc) == target:
-                    self.follow_path(r+dr, c+dc, target+1)
-
+                if self.data(r + dr, c + dc) == target:
+                    self.follow_path(r + dr, c + dc, target + 1)
 
     def get_score(self) -> int:
         self.path_ends = set()
@@ -73,9 +71,9 @@ class TopoMap:
                 raise ValueError(f"Expected {ncolumns} columns, got {len(line)}")
 
             # make sure values are valid
-            if not all('0' <= x <= '9' or x == '.' for x in line):
-                raise ValueError(f'Invalid character in {line}')
+            if not all("0" <= x <= "9" or x == "." for x in line):
+                raise ValueError(f"Invalid character in {line}")
 
             # finally, process the row
-            data.append([int(x) if x != '.' else -1 for x in line])
+            data.append([int(x) if x != "." else -1 for x in line])
         return data

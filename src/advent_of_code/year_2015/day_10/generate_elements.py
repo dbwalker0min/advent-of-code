@@ -4,14 +4,16 @@ from pprint import pprint
 """
 This generates a table for elements of the Look-and-Say sequence
 """
+
+
 @dataclass
 class Element:
     sequence: str
     decay: list[str]
 
-if __name__ == '__main__':
 
-    elements = '''
+if __name__ == "__main__":
+    elements = """
 1	H	22	H	91790.383216
 2	He	13112221133211322112211213322112	Hf.Pa.H.Ca.Li	3237.2968588
 3	Li	312211322212221121123222112	He	4220.0665982
@@ -104,16 +106,15 @@ if __name__ == '__main__':
 90	Th	1113	Ac	7581.9047125
 91	Pa	13	Th	9883.5986392
 92	U	3	Pa	102.56285249
-'''
+"""
 
     et: dict[str, Element] = {}
-    for l in elements.split('\n'):
+    for l in elements.split("\n"):
         if not l:
             continue
 
-        _, name, seq, decay, *_  = l.strip('\n').split()
-        et[name] = Element(seq, list(decay.split('.')))
+        _, name, seq, decay, *_ = l.strip("\n").split()
+        et[name] = Element(seq, list(decay.split(".")))
 
     et2 = dict(sorted(et.items(), key=lambda item: -len(item[1].sequence)))
     pprint(et2, width=128, sort_dicts=False)
-
